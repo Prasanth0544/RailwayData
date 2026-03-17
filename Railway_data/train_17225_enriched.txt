@@ -1,0 +1,83 @@
+TRAIN 17225 - ENRICHED DATA (from RailwayData)
+======================================================================
+
+=== TRAIN-LEVEL DETAILS ===
+  Train No:        17225
+  Train Name:      SSS Hubballi Amaravati Express
+  Train Type:      MEX
+  Rake Type:       ICF Rake
+  Total Coaches:   22
+  Reversal Stns:   None
+
+=== COACH COMPOSITION (with types from ticket_classes) ===
+
+  Coach  Count  Full Name                           Category     Bookable
+  --------------------------------------------------------------------------------
+  L          2  Locomotive (Engine)                 Engine       No        [L, L]
+  SLR        2  Seating cum Luggage Rake            Guard        No        [SLR, SLR]
+  GEN        5  General Seat                        General      Yes       [GEN, GEN, GEN, GEN, GEN]
+  S          9  Sleeper (SL)                        SL           Yes       [S1, S2, S3, S4, S5, S6, S7, S8, S9]
+  BE         1  AC 3-Tier Economy (3E)              3E           Yes       [BE1]
+  B          2  AC 3-Tier (3A)                      3A           Yes       [B1, B2]
+  A          1  AC 2-Tier (2A)                      2A           Yes       [A1]
+
+  Summary:
+    2A          : 1 coaches
+    3A          : 2 coaches
+    3E          : 1 coaches
+    General     : 5 coaches
+    SL          : 9 coaches
+    TOTAL       : 18 passenger coaches (out of 22)
+
+
+=== STATION DATA (existing + enriched) ===
+
+  CURRENT fields in 17225_stations:
+    - SNO
+    - Station_Name
+    - Railway_Zone
+    - Division
+    - Arrival_Time
+    - Departure_Time
+    - Halt_Duration
+    - Platform_Number
+    - Distance
+    - Day
+    - Remarks
+    - Station_Code
+
+  NEW fields from RailwayData:
+    + lat              (GPS latitude)
+    + lng              (GPS longitude)
+    + pop              (station popularity score)
+    + wifi_station     (has free WiFi?)
+    + place_id         (Google Maps place ID)
+    + zone_name        (full zone name: South Central Railway)
+    + zone_id          (numeric zone ID)
+    + zone_mapping     (multi-zone raw data)
+    + zone_mapping_name (multi-zone full names)
+
+  Sample enriched station (BZA - Vijayawada Jn):
+    EXISTING:
+      SNO                 : 8
+      Station_Name        : Vijayawada Jn
+      Railway_Zone        : SCR
+      Division            : BZA
+      Arrival_Time        : 19.30
+      Departure_Time      : 19.45
+      Halt_Duration       : 15
+      Platform_Number     : 4
+      Distance            : 139
+      Day                 : 1
+      Remarks             : -
+      Station_Code        : BZA
+    NEW FROM RailwayData:
+      lat                 : 16.51861
+      lng                 : 80.61919
+      pop                 : 322
+      wifi_station        : 1
+      place_id            : ChIJJTMjl-TvNToR10KtvfsPM5s
+      zone_name           : South Central Railway
+      zone_id             : 17
+      zone_mapping        : 17
+      zone_mapping_name   : South Central Railway

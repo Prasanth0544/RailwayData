@@ -1,0 +1,67 @@
+# ─── APK / Decompiled binary (large, not source code) ───
+base.apk
+base/
+
+# ─── Raw binary data files ───
+raw/
+
+# ─── Exported CSVs (can be regenerated from MongoDB) ───
+csv_of_railway/
+csv_of_railway.zip
+
+# ─── Python ───
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+env/
+.venv/
+
+# ─── Scraping progress/output (generated, resumable) ───
+Railway_data/scraping/route_*.json
+Railway_data/scraping/*_progress.json
+Railway_data/scraping/scrape_completed.json
+Railway_data/scraping/scrape_failed.json
+Railway_data/scraping/scrape_not_found.json
+
+# ─── Test files ───
+Railway_data/test_imports.py
+
+# ─── Reverse engineering debug output ───
+Railway_data/reverse_engineering/decode_output.txt
+Railway_data/reverse_engineering/deep_search*.txt
+Railway_data/reverse_engineering/ladoo_debug*.txt
+Railway_data/reverse_engineering/erail_parse.txt
+
+# ─── IDE / Editor ───
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.gemini/
+
+# ─── Node / Website ───
+node_modules/
+website/.env
+dist/
+
+# ─── OS files ───
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ─── Logs ───
+*.log
+npm-debug.log*
+
+# ─── Temp files ───
+tmp/
+*.tmp
+.env/

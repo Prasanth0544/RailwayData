@@ -1,0 +1,41 @@
+
+============================================================
+coach_positions (12444 docs) — Fields with gaps:
+  rake_type                      empty:     44/12444 (  0.4%)
+
+============================================================
+platform_direction (351 docs) — Fields with gaps:
+  prev_station                   empty:     24/351 (  6.8%)
+
+============================================================
+station_info (9956 docs) — Fields with gaps:
+  city                           empty:   9238/9956 ( 92.8%)
+  lines                          empty:   9238/9956 ( 92.8%)
+  place_id                       empty:    407/9956 (  4.1%)
+
+============================================================
+station_zones (10458 docs) — Fields with gaps:
+  station_name                   empty:    427/10458 (  4.1%)
+
+============================================================
+train_info (12813 docs) — Fields with gaps:
+  ac_type                        empty:   7391/12813 ( 57.7%)
+  arrival_time                   empty:   1769/12813 ( 13.8%)
+  city                           empty:   7391/12813 ( 57.7%)
+  data_source                    empty:   1769/12813 ( 13.8%)
+  departure_time                 empty:   1769/12813 ( 13.8%)
+  dest_station_code              empty:   1769/12813 ( 13.8%)
+  dest_station_name              empty:   1769/12813 ( 13.8%)
+  distance_km                    empty:   1769/12813 ( 13.8%)
+  duration                       empty:   1769/12813 ( 13.8%)
+  ladies_special                 empty:   7391/12813 ( 57.7%)
+  line                           empty:   7391/12813 ( 57.7%)
+  num_cars                       empty:   7391/12813 ( 57.7%)
+  running_days                   empty:   1767/12813 ( 13.8%)
+  running_days_text              empty:   1767/12813 ( 13.8%)
+  speed_type                     empty:   7391/12813 ( 57.7%)
+  src_station_code               empty:   1767/12813 ( 13.8%)
+  src_station_name               empty:   1767/12813 ( 13.8%)
+  total_stops                    empty:   1767/12813 ( 13.8%)
+  train_category                 empty:   1776/12813 ( 13.9%)
+  train_type                     empty:      7/12813 (  0.1%)

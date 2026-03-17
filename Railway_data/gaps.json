@@ -1,0 +1,142 @@
+{
+  "coach_positions": {
+    "rake_type": {
+      "empty": 44,
+      "total": 12444,
+      "pct": 0.4
+    }
+  },
+  "platform_direction": {
+    "prev_station": {
+      "empty": 24,
+      "total": 351,
+      "pct": 6.8
+    }
+  },
+  "station_info": {
+    "city": {
+      "empty": 9238,
+      "total": 9956,
+      "pct": 92.8
+    },
+    "lines": {
+      "empty": 9238,
+      "total": 9956,
+      "pct": 92.8
+    },
+    "place_id": {
+      "empty": 407,
+      "total": 9956,
+      "pct": 4.1
+    }
+  },
+  "station_zones": {
+    "station_name": {
+      "empty": 427,
+      "total": 10458,
+      "pct": 4.1
+    }
+  },
+  "train_info": {
+    "ac_type": {
+      "empty": 7391,
+      "total": 12813,
+      "pct": 57.7
+    },
+    "arrival_time": {
+      "empty": 1458,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "city": {
+      "empty": 7391,
+      "total": 12813,
+      "pct": 57.7
+    },
+    "data_source": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "departure_time": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "dest_station_code": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "dest_station_name": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "distance_km": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "duration": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "ladies_special": {
+      "empty": 7391,
+      "total": 12813,
+      "pct": 57.7
+    },
+    "line": {
+      "empty": 7391,
+      "total": 12813,
+      "pct": 57.7
+    },
+    "num_cars": {
+      "empty": 7391,
+      "total": 12813,
+      "pct": 57.7
+    },
+    "running_days": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "running_days_text": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "speed_type": {
+      "empty": 7391,
+      "total": 12813,
+      "pct": 57.7
+    },
+    "src_station_code": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "src_station_name": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "total_stops": {
+      "empty": 1456,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "train_category": {
+      "empty": 1465,
+      "total": 12813,
+      "pct": 11.4
+    },
+    "train_type": {
+      "empty": 7,
+      "total": 12813,
+      "pct": 0.1
+    }
+  }
+}

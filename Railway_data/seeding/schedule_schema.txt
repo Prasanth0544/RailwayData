@@ -1,0 +1,67 @@
+TABLE: Line (43 rows)
+  id                        INTEGER      PK
+  name                      TEXT        
+  city                      INTEGER     
+  type                      INTEGER     
+  metadata                  BLOB        
+  >> {'id': 0, 'name': 'Navi Line 1', 'city': 1, 'type': 2, 'metadata': '<18B>'}
+  >> {'id': 1, 'name': 'Mumbai Monorail', 'city': 1, 'type': 2, 'metadata': '<18B>'}
+
+TABLE: PlatformSequence (237 rows)
+  id                        INTEGER      PK
+  platform_sequence         BLOB        
+  >> {'id': 1, 'platform_sequence': '<3B>'}
+  >> {'id': 2, 'platform_sequence': '<3B>'}
+
+TABLE: Station (778 rows)
+  id                        INTEGER      PK
+  code                      TEXT        
+  lat                       REAL        
+  lng                       REAL        
+  type_id                   INTEGER     
+  city                      INTEGER     
+  metadata                  BLOB        
+  >> {'id': 0, 'code': 'M-GHT', 'lat': 19.086948, 'lng': 72.908015, 'type_id': 2, 'city': 1, 'metadata': '<3B>'}
+  >> {'id': 1, 'code': 'M-JGR', 'lat': 19.092729, 'lng': 72.901633, 'type_id': 2, 'city': 1, 'metadata': '<3B>'}
+
+TABLE: StationName (778 rows)
+  station_id                INTEGER      PK
+  name                      TEXT         PK
+  lang                      INTEGER      PK
+  name_type                 INTEGER     
+  soundex                   TEXT        
+  soundex_index             TEXT        
+  >> {'station_id': 0, 'name': 'Ghatkopar', 'lang': 0, 'name_type': 0, 'soundex': 'G4318', 'soundex_index': '0,3,4,6,8'}
+  >> {'station_id': 1, 'name': 'Jagruti Nagar', 'lang': 0, 'name_type': 0, 'soundex': 'J384 N38', 'soundex_index': '0,2,3,5 0,2,4'}
+
+TABLE: StopTimes (35950 rows)
+  id                        INTEGER      PK
+  stop_seq                  INTEGER      PK
+  stn_id                    INTEGER     
+  arr_time_offset           INTEGER     
+  dep_time_offset           INTEGER     
+  distance                  INTEGER     
+  is_stopping               INTEGER     
+  metadata                  BLOB        
+  >> {'id': 0, 'stop_seq': 0, 'stn_id': 22, 'arr_time_offset': 0, 'dep_time_offset': 0, 'distance': 0, 'is_stopping': 1, 'metadata': '<0B>'}
+  >> {'id': 0, 'stop_seq': 1, 'stn_id': 21, 'arr_time_offset': 74, 'dep_time_offset': 74, 'distance': 78, 'is_stopping': 1, 'metadata': '<0B>'}
+
+TABLE: Trip (25826 rows)
+  id                        TEXT         PK
+  calendar_id               INTEGER      PK
+  name                      TEXT        
+  line_id                   INTEGER     
+  stop_times_id             INTEGER     
+  trip_type                 INTEGER     
+  start_time                INTEGER     
+  metadata                  BLOB        
+  >> {'id': 'NMM70001B-21600', 'calendar_id': 0, 'name': 'Belapur Terminal', 'line_id': 0, 'stop_times_id': 0, 'trip_type': 2, 'start_time': 21600, 'metadata': '<2B>'}
+  >> {'id': 'NMM70001B-22500', 'calendar_id': 0, 'name': 'Belapur Terminal', 'line_id': 0, 'stop_times_id': 0, 'trip_type': 2, 'start_time': 22500, 'metadata': '<2B>'}
+
+TABLE: TripCalendar (25 rows)
+  id                        INTEGER      PK
+  running_days_array        TEXT        
+  start_date                INTEGER     
+  end_date                  INTEGER     
+  >> {'id': 0, 'running_days_array': '1,1,1,1,1,1,1', 'start_date': 1704067200, 'end_date': 1924905600}
+  >> {'id': 1, 'running_days_array': '1,0,0,0,0,0,1', 'start_date': 1704067200, 'end_date': 1924905600}

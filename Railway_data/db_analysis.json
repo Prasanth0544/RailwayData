@@ -1,0 +1,829 @@
+{
+  "catering_charges": {
+    "count": 34,
+    "schema": {
+      "charge": {
+        "filled": 34,
+        "pct": 100.0
+      },
+      "charge_category": {
+        "filled": 34,
+        "pct": 100.0
+      },
+      "class_code": {
+        "filled": 34,
+        "pct": 100.0
+      },
+      "class_name": {
+        "filled": 34,
+        "pct": 100.0
+      },
+      "class_type_id": {
+        "filled": 32,
+        "pct": 94.1
+      },
+      "currency": {
+        "filled": 34,
+        "pct": 100.0
+      },
+      "train_type": {
+        "filled": 34,
+        "pct": 100.0
+      },
+      "train_type_id": {
+        "filled": 25,
+        "pct": 73.5
+      }
+    },
+    "sample": {
+      "class_code": "FC",
+      "class_name": "First Class",
+      "class_type_id": "8",
+      "train_type": "Humsafar Express",
+      "train_type_id": "9",
+      "charge": "40",
+      "currency": "INR",
+      "charge_category": "Catering"
+    }
+  },
+  "chat_history": {
+    "count": 0,
+    "schema": {}
+  },
+  "coach_positions": {
+    "count": 12444,
+    "schema": {
+      "coaches": {
+        "filled": 12444,
+        "pct": 100.0
+      },
+      "has_layout": {
+        "filled": 12444,
+        "pct": 100.0
+      },
+      "rake_type": {
+        "filled": 12444,
+        "pct": 100.0
+      },
+      "reversal_stations": {
+        "filled": 12444,
+        "pct": 100.0
+      },
+      "total_coaches": {
+        "filled": 12444,
+        "pct": 100.0
+      },
+      "train_number": {
+        "filled": 12444,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "train_number": "00544",
+      "rake_type": "ICF Rake",
+      "reversal_stations": "[]",
+      "coaches": "['L']",
+      "total_coaches": "1",
+      "has_layout": "False"
+    }
+  },
+  "convenience_fees": {
+    "count": 31,
+    "schema": {
+      "charge": {
+        "filled": 31,
+        "pct": 100.0
+      },
+      "charge_category": {
+        "filled": 31,
+        "pct": 100.0
+      },
+      "class_code": {
+        "filled": 31,
+        "pct": 100.0
+      },
+      "class_name": {
+        "filled": 31,
+        "pct": 100.0
+      },
+      "class_type_id": {
+        "filled": 29,
+        "pct": 93.5
+      },
+      "currency": {
+        "filled": 31,
+        "pct": 100.0
+      },
+      "train_type": {
+        "filled": 31,
+        "pct": 100.0
+      },
+      "train_type_id": {
+        "filled": 22,
+        "pct": 71.0
+      }
+    },
+    "sample": {
+      "class_code": "FC",
+      "class_name": "First Class",
+      "class_type_id": "8",
+      "train_type": "Humsafar Express",
+      "train_type_id": "9",
+      "charge": "45",
+      "currency": "INR",
+      "charge_category": "Convenience Fee"
+    }
+  },
+  "from_to_suggestions": {
+    "count": 0,
+    "schema": {}
+  },
+  "live_station_history": {
+    "count": 0,
+    "schema": {}
+  },
+  "location_alarms": {
+    "count": 0,
+    "schema": {}
+  },
+  "passenger_details": {
+    "count": 0,
+    "schema": {}
+  },
+  "platform_direction": {
+    "count": 351,
+    "schema": {
+      "direction": {
+        "filled": 351,
+        "pct": 100.0
+      },
+      "next_station": {
+        "filled": 351,
+        "pct": 100.0
+      },
+      "platform_number": {
+        "filled": 351,
+        "pct": 100.0
+      },
+      "prev_station": {
+        "filled": 351,
+        "pct": 100.0
+      },
+      "station_code": {
+        "filled": 351,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "station_code": "ABH",
+      "platform_number": "1",
+      "prev_station": "ULNR",
+      "next_station": "BUD",
+      "direction": "Both"
+    }
+  },
+  "pnr_jobs": {
+    "count": 0,
+    "schema": {}
+  },
+  "pnr_notifications": {
+    "count": 0,
+    "schema": {}
+  },
+  "pnr_retry": {
+    "count": 0,
+    "schema": {}
+  },
+  "pnr_status": {
+    "count": 0,
+    "schema": {}
+  },
+  "pnr_updates": {
+    "count": 0,
+    "schema": {}
+  },
+  "schedule_lines": {
+    "count": 43,
+    "schema": {
+      "city": {
+        "filled": 43,
+        "pct": 100.0
+      },
+      "id": {
+        "filled": 42,
+        "pct": 97.7
+      },
+      "metadata": {
+        "filled": 43,
+        "pct": 100.0
+      },
+      "name": {
+        "filled": 43,
+        "pct": 100.0
+      },
+      "type": {
+        "filled": 43,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "id": "0",
+      "name": "Navi Line 1",
+      "city": "1",
+      "type": "2",
+      "metadata": "[10, 7, 35, 51, 98, 55, 54, 99, 48, 18, 7, 35, 70, 70, 70, 7"
+    }
+  },
+  "schedule_platform_sequence": {
+    "count": 237,
+    "schema": {
+      "id": {
+        "filled": 237,
+        "pct": 100.0
+      },
+      "platform_sequence": {
+        "filled": 156,
+        "pct": 65.8
+      }
+    },
+    "sample": {
+      "id": "1",
+      "platform_sequence": "[10, 1, 49]"
+    }
+  },
+  "schedule_station_names": {
+    "count": 778,
+    "schema": {
+      "lang": {
+        "filled": 0,
+        "pct": 0.0
+      },
+      "name": {
+        "filled": 778,
+        "pct": 100.0
+      },
+      "name_type": {
+        "filled": 0,
+        "pct": 0.0
+      },
+      "soundex": {
+        "filled": 778,
+        "pct": 100.0
+      },
+      "soundex_index": {
+        "filled": 778,
+        "pct": 100.0
+      },
+      "station_id": {
+        "filled": 777,
+        "pct": 99.9
+      }
+    },
+    "sample": {
+      "station_id": "0",
+      "name": "Ghatkopar",
+      "lang": "0",
+      "name_type": "0",
+      "soundex": "G4318",
+      "soundex_index": "0,3,4,6,8"
+    }
+  },
+  "schedule_stations": {
+    "count": 778,
+    "schema": {
+      "city": {
+        "filled": 778,
+        "pct": 100.0
+      },
+      "code": {
+        "filled": 778,
+        "pct": 100.0
+      },
+      "id": {
+        "filled": 777,
+        "pct": 99.9
+      },
+      "lat": {
+        "filled": 778,
+        "pct": 100.0
+      },
+      "lng": {
+        "filled": 778,
+        "pct": 100.0
+      },
+      "metadata": {
+        "filled": 767,
+        "pct": 98.6
+      },
+      "type_id": {
+        "filled": 778,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "id": "0",
+      "code": "M-GHT",
+      "lat": "19.086948",
+      "lng": "72.908015",
+      "type_id": "2",
+      "city": "1",
+      "metadata": "[10, 1, 4]"
+    }
+  },
+  "schedule_stop_times": {
+    "count": 35950,
+    "schema": {
+      "arr_time_offset": {
+        "filled": 34330,
+        "pct": 95.5
+      },
+      "dep_time_offset": {
+        "filled": 34330,
+        "pct": 95.5
+      },
+      "distance": {
+        "filled": 34330,
+        "pct": 95.5
+      },
+      "id": {
+        "filled": 35939,
+        "pct": 100.0
+      },
+      "is_stopping": {
+        "filled": 35950,
+        "pct": 100.0
+      },
+      "metadata": {
+        "filled": 35950,
+        "pct": 100.0
+      },
+      "stn_id": {
+        "filled": 35935,
+        "pct": 100.0
+      },
+      "stop_seq": {
+        "filled": 34330,
+        "pct": 95.5
+      }
+    },
+    "sample": {
+      "id": "0",
+      "stop_seq": "0",
+      "stn_id": "22",
+      "arr_time_offset": "0",
+      "dep_time_offset": "0",
+      "distance": "0",
+      "is_stopping": "1",
+      "metadata": "[]"
+    }
+  },
+  "schedule_trip_calendar": {
+    "count": 25,
+    "schema": {
+      "end_date": {
+        "filled": 25,
+        "pct": 100.0
+      },
+      "id": {
+        "filled": 24,
+        "pct": 96.0
+      },
+      "running_days_array": {
+        "filled": 25,
+        "pct": 100.0
+      },
+      "start_date": {
+        "filled": 25,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "id": "0",
+      "running_days_array": "1,1,1,1,1,1,1",
+      "start_date": "1704067200",
+      "end_date": "1924905600"
+    }
+  },
+  "schedule_trips": {
+    "count": 25826,
+    "schema": {
+      "calendar_id": {
+        "filled": 24425,
+        "pct": 94.6
+      },
+      "id": {
+        "filled": 25826,
+        "pct": 100.0
+      },
+      "line_id": {
+        "filled": 25678,
+        "pct": 99.4
+      },
+      "metadata": {
+        "filled": 25826,
+        "pct": 100.0
+      },
+      "name": {
+        "filled": 25826,
+        "pct": 100.0
+      },
+      "start_time": {
+        "filled": 25826,
+        "pct": 100.0
+      },
+      "stop_times_id": {
+        "filled": 25752,
+        "pct": 99.7
+      },
+      "trip_type": {
+        "filled": 25826,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "id": "NMM70001B-21600",
+      "calendar_id": "0",
+      "name": "Belapur Terminal",
+      "line_id": "0",
+      "stop_times_id": "0",
+      "trip_type": "2",
+      "start_time": "21600",
+      "metadata": "[8, 1]"
+    }
+  },
+  "service_tax": {
+    "count": 27,
+    "schema": {
+      "class_code": {
+        "filled": 27,
+        "pct": 100.0
+      },
+      "class_name": {
+        "filled": 27,
+        "pct": 100.0
+      },
+      "class_type_id": {
+        "filled": 25,
+        "pct": 92.6
+      },
+      "tax_applicable": {
+        "filled": 27,
+        "pct": 100.0
+      },
+      "train_type": {
+        "filled": 27,
+        "pct": 100.0
+      },
+      "train_type_id": {
+        "filled": 20,
+        "pct": 74.1
+      }
+    },
+    "sample": {
+      "class_code": "FC",
+      "class_name": "First Class",
+      "class_type_id": "8",
+      "train_type": "Humsafar Express",
+      "train_type_id": "9",
+      "tax_applicable": "True"
+    }
+  },
+  "station_aka_info": {
+    "count": 775,
+    "schema": {
+      "pop": {
+        "filled": 677,
+        "pct": 87.4
+      },
+      "station_code": {
+        "filled": 775,
+        "pct": 100.0
+      },
+      "title": {
+        "filled": 775,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "station_code": "LTT",
+      "title": "Lokmanya Tilak Terminus",
+      "pop": "1143"
+    }
+  },
+  "station_aka_info_local": {
+    "count": 0,
+    "schema": {}
+  },
+  "station_info": {
+    "count": 9956,
+    "schema": {
+      "city": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "gid": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "lat": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "lines": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "lng": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "place_id": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "pop": {
+        "filled": 8457,
+        "pct": 84.9
+      },
+      "station_code": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "title": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "title_soundex": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "title_soundex_index": {
+        "filled": 9956,
+        "pct": 100.0
+      },
+      "uber_available": {
+        "filled": 0,
+        "pct": 0.0
+      },
+      "wifi_station": {
+        "filled": 424,
+        "pct": 4.3
+      }
+    },
+    "sample": {
+      "station_code": "NDLS",
+      "title": "New Delhi",
+      "gid": "1",
+      "pop": "1378",
+      "lat": "28.64177",
+      "lng": "77.22027",
+      "uber_available": "0",
+      "title_soundex": "N2 D5",
+      "title_soundex_index": "0,2 0,2",
+      "wifi_station": "1",
+      "city": "",
+      "lines": "",
+      "place_id": "ChIJBXs6ETz9DDkRFllm4f46kfg"
+    }
+  },
+  "station_info_local": {
+    "count": 0,
+    "schema": {}
+  },
+  "station_zones": {
+    "count": 10458,
+    "schema": {
+      "station_code": {
+        "filled": 10458,
+        "pct": 100.0
+      },
+      "station_name": {
+        "filled": 10458,
+        "pct": 100.0
+      },
+      "zone": {
+        "filled": 10458,
+        "pct": 100.0
+      },
+      "zone_id": {
+        "filled": 10458,
+        "pct": 100.0
+      },
+      "zone_mapping": {
+        "filled": 10458,
+        "pct": 100.0
+      },
+      "zone_mapping_name": {
+        "filled": 10458,
+        "pct": 100.0
+      },
+      "zone_name": {
+        "filled": 10458,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "station_code": "NDLS",
+      "station_name": "New Delhi",
+      "zone_id": "9",
+      "zone": "NR",
+      "zone_name": "Northern Railway",
+      "zone_mapping": "9",
+      "zone_mapping_name": "Northern Railway"
+    }
+  },
+  "ticket_classes": {
+    "count": 63,
+    "schema": {
+      "category": {
+        "filled": 63,
+        "pct": 100.0
+      },
+      "code": {
+        "filled": 63,
+        "pct": 100.0
+      },
+      "is_base_class": {
+        "filled": 63,
+        "pct": 100.0
+      },
+      "is_bookable": {
+        "filled": 63,
+        "pct": 100.0
+      },
+      "name": {
+        "filled": 63,
+        "pct": 100.0
+      },
+      "type": {
+        "filled": 63,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "code": "L",
+      "name": "Locomotive (Engine)",
+      "category": "Engine",
+      "is_bookable": "False",
+      "is_base_class": "False",
+      "type": "coach_code"
+    }
+  },
+  "train_aka_info": {
+    "count": 0,
+    "schema": {}
+  },
+  "train_aka_info_local": {
+    "count": 0,
+    "schema": {}
+  },
+  "train_history": {
+    "count": 0,
+    "schema": {}
+  },
+  "train_info": {
+    "count": 12813,
+    "schema": {
+      "ac_type": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "arrival_time": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "city": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "classes": {
+        "filled": 12143,
+        "pct": 94.8
+      },
+      "data_source": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "departure_time": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "dest_station_code": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "dest_station_name": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "distance_km": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "duration": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "gauge": {
+        "filled": 11660,
+        "pct": 91.0
+      },
+      "ladies_special": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "line": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "num_cars": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "pop": {
+        "filled": 6934,
+        "pct": 54.1
+      },
+      "running_days": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "running_days_text": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "speed_type": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "src_station_code": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "src_station_name": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "title_soundex": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "title_soundex_index": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "total_stops": {
+        "filled": 12341,
+        "pct": 96.3
+      },
+      "train_category": {
+        "filled": 12332,
+        "pct": 96.2
+      },
+      "train_name": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "train_no": {
+        "filled": 12813,
+        "pct": 100.0
+      },
+      "train_type": {
+        "filled": 12813,
+        "pct": 100.0
+      }
+    },
+    "sample": {
+      "train_no": "00001",
+      "train_name": "Panvel Junction TEST FOR CCLMS",
+      "train_type": "MEX",
+      "title_soundex": "P725 J7347 T34 F8 C563",
+      "title_soundex_index": "0,2,3,5 0,2,3,4,7 0,2,3 0,2 0,2,3,4",
+      "classes": "0",
+      "pop": "0",
+      "city": "Mumbai",
+      "line": "C",
+      "speed_type": "S",
+      "ac_type": "[0, 0, 0, 0, 0, 0, 0, 0]",
+      "ladies_special": "[0, 0, 0, 0, 0, 0, 0, 0]",
+      "num_cars": "12",
+      "arrival_time": "05.25",
+      "data_source": "erail.in",
+      "departure_time": "04.10",
+      "dest_station_code": "DRD",
+      "dest_station_name": "Dahanu Road",
+      "distance_km": "64",
+      "duration": "01.15",
+      "running_days": "1111111",
+      "running_days_text": "Daily",
+      "src_station_code": "VR",
+      "src_station_name": "Virar",
+      "total_stops": "2",
+      "train_category": "SUBURBAN SPECIAL"
+    }
+  },
+  "train_info_local": {
+    "count": 0,
+    "schema": {}
+  }
+}

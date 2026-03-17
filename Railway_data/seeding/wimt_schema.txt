@@ -1,0 +1,77 @@
+DATABASE: whereismytrain.db (3064 KB)
+Tables: 10
+
+--- from_to_suggestions (0 rows) ---
+  from_station                   varchar(10)  PK
+  to_stations                    TEXT        
+
+--- platform_direction (351 rows) ---
+  station_code                   TEXT         PK
+  platform_number                TEXT         PK
+  prev_station                   TEXT        
+  next_station                   TEXT        
+  direction                      TEXT        
+  >> {'station_code': 'ABH', 'platform_number': '1', 'prev_station': 'ULNR', 'next_station': 'BUD', 'direction': 'Both'}
+  >> {'station_code': 'ABH', 'platform_number': '2', 'prev_station': 'BUD', 'next_station': 'ULNR', 'direction': 'Right'}
+
+--- station_aka_info (775 rows) ---
+  station_code                   varchar(20)  PK
+  title                          varchar(128) PK
+  pop                            INTEGER     
+  >> {'station_code': 'LTT', 'title': 'Lokmanya Tilak Terminus', 'pop': 1143}
+  >> {'station_code': 'LTT', 'title': 'Kurla Terminus', 'pop': 1143}
+
+--- station_aka_info_local (0 rows) ---
+  station_code                   varchar(20)  PK
+  title                          varchar(128) PK
+
+--- station_info (9956 rows) ---
+  station_code                   varchar(10)  PK
+  title                          varchar(128)
+  gid                            varchar(10) 
+  pop                            INTEGER     
+  lat                            double      
+  lng                            double      
+  uber_available                 INTEGER     
+  title_soundex                  varchar(128)
+  title_soundex_index            varchar(128)
+  wifi_station                   INTEGER     
+  city                           varchar(64) 
+  lines                          varchar(64) 
+  place_id                       varchar(128)
+  >> {'station_code': 'NDLS', 'title': 'New Delhi', 'gid': '1', 'pop': 1378, 'lat': 28.64177, 'lng': 77.22027, 'uber_available': 0, 'title_soundex': 'N2 D5', 'title_soundex_index': '0,2 0,2', 'wifi_station': 1, 'city': '', 'lines': '', 'place_id': 'ChIJBXs6ETz9DDkRFllm4f46kfg'}
+  >> {'station_code': 'NZM', 'title': 'Hazrat Nizamuddin', 'gid': '2', 'pop': 1211, 'lat': 28.58848, 'lng': 77.25413, 'uber_available': 0, 'title_soundex': 'H384 N3647', 'title_soundex_index': '0,2,3,5 0,2,4,6,9', 'wifi_station': 1, 'city': '', 'lines': '', 'place_id': 'ChIJlxEKDw_jDDkREk3nwomkhSU'}
+
+--- station_info_local (0 rows) ---
+  title                          varchar(128)
+  gid                            varchar(10)  PK
+
+--- train_aka_info (0 rows) ---
+  train_no                       varchar(10)  PK
+  train_name                     varchar(128) PK
+  pop                            INTEGER     
+
+--- train_aka_info_local (0 rows) ---
+  train_no                       varchar(10)  PK
+  train_name                     varchar(128) PK
+
+--- train_info (12813 rows) ---
+  train_no                       varchar(10)  PK
+  train_name                     varchar(128)
+  train_type                     varchar(128)
+  title_soundex                  varchar(128)
+  title_soundex_index            varchar(128)
+  classes                        INTEGER     
+  pop                            INTEGER     
+  city                           varchar(64) 
+  line                           varchar(32) 
+  speed_type                     varchar(8)  
+  ac_type                        varchar(32) 
+  ladies_special                 varchar(32) 
+  num_cars                       INTEGER     
+  >> {'train_no': '00001', 'train_name': 'Panvel Junction TEST FOR CCLMS', 'train_type': 'MEX', 'title_soundex': 'P725 J7347 T34 F8 C563', 'title_soundex_index': '0,2,3,5 0,2,3,4,7 0,2,3 0,2 0,2,3,4', 'classes': 0, 'pop': 0, 'city': 'Mumbai', 'line': 'C', 'speed_type': 'S', 'ac_type': '[0, 0, 0, 0, 0, 0, 0, 0]', 'ladies_special': '[0, 0, 0, 0, 0, 0, 0, 0]', 'num_cars': 12}
+  >> {'train_no': '00172', 'train_name': 'Hadapsar HDP-UJN FTR SPL', 'train_type': 'MEX', 'title_soundex': 'H4138 H4137 F48 S15', 'title_soundex_index': '0,2,4,5,7 0,1,2,4,5 0,1,2 0,1,2', 'classes': 0, 'pop': 0, 'city': '', 'line': '', 'speed_type': '', 'ac_type': '', 'ladies_special': '', 'num_cars': ''}
+
+--- train_info_local (0 rows) ---
+  train_no                       varchar(10)  PK
+  train_name                     varchar(128)

@@ -1,0 +1,68 @@
+TRAIN 17225 - Data across all collections
+============================================================
+
+--- 1. train_info ---
+  train_no                  : 17225
+  train_name                : SSS Hubballi Amaravati Express
+  train_type                : MEX
+  title_soundex             : S H15 A6824 E3183
+  title_soundex_index       : 0 0,2,5 0,1,3,5,7 0,1,2,3,5
+  classes                   : 15
+  pop                       : 189
+  city                      : 
+  line                      : 
+  speed_type                : 
+  ac_type                   : 
+  ladies_special            : 
+  num_cars                  : 
+
+--- 2. coach_positions ---
+  train_number              : 17225
+  rake_type                 : ICF Rake
+  reversal_stations         : []
+  coaches                   : ['L', 'SLR', 'GEN', 'GEN', 'GEN', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'BE1', 'B1', 'B2', 'A1', 'GEN', 'GEN', 'SLR', 'L']
+  total_coaches             : 22
+  has_layout                : True
+
+--- 3. Existing 17225_stations in rac ---
+  Found! 28 stations
+  Fields: ['SNO', 'Station_Name', 'Railway_Zone', 'Division', 'Arrival_Time', 'Departure_Time', 'Halt_Duration', 'Platform_Number', 'Distance', 'Day', 'Remarks', 'Station_Code']
+
+  All stations with RailwayData enrichment:
+  SNO Code   Name                           Arr      Dep        Lat        Lng  Zone
+  ------------------------------------------------------------------------------------------
+    1 NS     Narasapur                                      16.4439    81.6995   SCR
+    2 PKO    Palakollu                                      16.5225    81.7172   SCR
+    3 BVRM   Bhimavaram Jn                                  16.5445    81.5370   SCR
+    4 BVRT   Bhimavaram Town                                16.5474    81.5193   SCR
+    5 AKVD   Akividu                                        16.5830    81.3691   SCR
+    6 KKLR   Kaikolur                                       16.5507    81.2180   SCR
+    7 GDV    Gudivada Jn                                    16.4305    80.9880   SCR
+    8 BZA    Vijayawada Jn                                  16.5186    80.6192   SCR
+    9 GNT    Guntur Jn                                      16.3007    80.4429   SCR
+   10 NRT    Narasaraopet (PQ)                              16.2297    80.0403   SCR
+   11 VKN    Vinukonda                                      16.0506    79.7479   SCR
+   12 KCD    Kurichedu                                      15.9127    79.5719   SCR
+   13 DKD    Donakonda                                      15.8340    79.4846   SCR
+   14 MRK    Markapur Road                                  15.7150    79.3030   SCR
+   15 CBM    Cumbum                                         15.5929    79.1127   SCR
+   16 GID    Giddalur                                       15.3796    78.9263   SCR
+   17 NDL    Nandyal                                        15.4692    78.4707   SCR
+   18 DHNE   Dhone Jn                                       15.3952    77.8680   SCR
+   19 PDL    Pendekallu                                     15.3744    77.6486   SCR
+   20 GTL    Guntakal Jn                                    15.1752    77.3680   SCR
+   21 BAY    Bellary Jn                                     15.1457    76.9235   SWR
+   22 TNGL   Toranagallu Jn                                 15.2031    76.6631   SWR
+   23 HPT    Hosapete Jn                                    15.2865    76.3871   NWR
+   24 MRB    Munirabad                                      15.3079    76.3362   SWR
+   25 KBL    Koppal                                         15.3540    76.1445   SWR
+   26 GDG    Gadag Jn                                       15.4368    75.6420   SWR
+   27 NGR    Annigeri                                       15.4326    75.4339   SWR
+   28 UBL    Hubballi Jn                                    15.3504    75.1495   SWR
+
+--- 4. What RailwayData CAN ADD ---
+  FROM station_info:   lat, lng, pop, wifi_station, uber_available, place_id
+  FROM station_zones:  zone, zone_name, zone_id, zone_mapping, zone_mapping_name
+  FROM train_info:     train_name, train_type, speed_type, ac_type, num_cars
+  FROM coach_positions: rake_type, coaches[], reversal_stations, total_coaches
+  FROM ticket_classes: class details for each coach code
