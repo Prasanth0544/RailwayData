@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   Database, Search, ArrowLeft, Layers, FileText, Hash,
-  Train, MapPin, Calendar, CreditCard, Users, ChevronLeft, ChevronRight,
-  AlertCircle, Server
+  Train, MapPin, Calendar, CreditCard, Users,
+  AlertCircle, Server, RefreshCw
 } from 'lucide-react'
+import DataTable from '../components/DataTable'
+import { fetchWithRetry } from '../utils/fetchWithRetry'
 
 const API = 'http://localhost:3001/api'
 
@@ -20,30 +22,45 @@ const CATEGORY_ICONS = {
 export default function ExplorerPage() {
   const { collectionName } = useParams()
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
 
-  const [stats, setStats] = useState(null)
+  // ── URL-synced filter/page state ──
+  const page       = parseInt(searchParams.get('page')     || '1', 10)
+  const tableSearch = searchParams.get('q')               || ''
+  const filterCol  = searchParams.get('col')              || ''
+  const filterVal  = searchParams.get('val')              || ''
+
+  function updateParams(patches) {
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev)
+      for (const [k, v] of Object.entries(patches)) {
+        if (v === '' || v == null) next.delete(k)
+        else next.set(k, String(v))
+      }
+      return next
+    }, { replace: true })
+  }
+
+  const [stats, setStats]           = useState(null)
   const [collections, setCollections] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [loading, setLoading]       = useState(true)
+  const [error, setError]           = useState(null)
 
-  // Detail view state
-  const [detailData, setDetailData] = useState(null)
+  const [detailData, setDetailData]     = useState(null)
   const [detailSchema, setDetailSchema] = useState(null)
   const [detailLoading, setDetailLoading] = useState(false)
-  const [page, setPage] = useState(1)
-  const [tableSearch, setTableSearch] = useState('')
 
-  // Load stats and collections
+  // ── Load stats + collections (with retry) ──
   useEffect(() => {
     async function load() {
       try {
         setLoading(true)
+        setError(null)
         const [statsRes, colsRes] = await Promise.all([
-          fetch(`${API}/stats`),
-          fetch(`${API}/collections`)
+          fetchWithRetry(`${API}/stats`),
+          fetchWithRetry(`${API}/collections`),
         ])
-        if (!statsRes.ok || !colsRes.ok) throw new Error('API not reachable')
         setStats(await statsRes.json())
         setCollections(await colsRes.json())
       } catch (e) {
@@ -55,7 +72,7 @@ export default function ExplorerPage() {
     load()
   }, [])
 
-  // Load collection detail
+  // ── Load collection detail (with retry) ──
   useEffect(() => {
     if (!collectionName) {
       setDetailData(null)
@@ -65,10 +82,10 @@ export default function ExplorerPage() {
     async function loadDetail() {
       setDetailLoading(true)
       try {
-        const searchParam = tableSearch ? `&search=${encodeURIComponent(tableSearch)}` : ''
+        const qParam = tableSearch ? `&search=${encodeURIComponent(tableSearch)}` : ''
         const [dataRes, schemaRes] = await Promise.all([
-          fetch(`${API}/collections/${collectionName}?page=${page}&limit=50${searchParam}`),
-          fetch(`${API}/collections/${collectionName}/schema`)
+          fetchWithRetry(`${API}/collections/${collectionName}?page=${page}&limit=50${qParam}`),
+          fetchWithRetry(`${API}/collections/${collectionName}/schema`),
         ])
         setDetailData(await dataRes.json())
         setDetailSchema(await schemaRes.json())
@@ -81,7 +98,7 @@ export default function ExplorerPage() {
     loadDetail()
   }, [collectionName, page, tableSearch])
 
-  // Group collections by category
+  // ── Group collections ──
   const grouped = {}
   const filtered = collections.filter(c =>
     c.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -92,16 +109,21 @@ export default function ExplorerPage() {
     grouped[cat].push(col)
   }
 
-  // Loading state
+  // ── Navigate away: clear URL params ──
+  function goBack() {
+    navigate({ pathname: '/explorer', search: '' })
+  }
+
+  // ── Loading ──
   if (loading) {
     return (
       <div className="page">
-        <div className="loading"><div className="spinner" /> Loading collections...</div>
+        <div className="loading"><div className="spinner" /> Loading collections…</div>
       </div>
     )
   }
 
-  // Error state
+  // ── Error ──
   if (error) {
     return (
       <div className="page">
@@ -112,21 +134,31 @@ export default function ExplorerPage() {
             Cannot connect to API server. Make sure the backend is running:
           </p>
           <div className="code-block" style={{ textAlign: 'left', maxWidth: '400px', margin: '1rem auto' }}>
-{`cd website
-node server.js`}
+{`cd website\nnode server.js`}
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Error: {error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            style={{
+              marginTop: '1rem', display: 'inline-flex', alignItems: 'center',
+              gap: '6px', padding: '8px 20px', background: 'var(--indigo)',
+              color: 'white', border: 'none', borderRadius: '8px',
+              cursor: 'pointer', fontFamily: 'Inter, sans-serif', fontWeight: 600
+            }}
+          >
+            <RefreshCw size={15} /> Retry
+          </button>
         </div>
       </div>
     )
   }
 
-  // Collection detail view
+  // ── Collection detail view ──
   if (collectionName && detailData) {
     const isEmpty = detailData.totalDocs === 0
     return (
       <div className="page fade-in">
-        <button className="back-btn" onClick={() => { navigate('/explorer'); setPage(1); setTableSearch('') }}>
+        <button className="back-btn" onClick={goBack}>
           <ArrowLeft size={16} /> Back to Collections
         </button>
 
@@ -149,7 +181,7 @@ node server.js`}
           </div>
         </div>
 
-        {/* Schema Table (shown for all, prominent for empty) */}
+        {/* Schema */}
         {detailSchema?.fields?.length > 0 && (
           <div className="glass-static" style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
             <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -165,10 +197,7 @@ node server.js`}
               <table className="schema-table">
                 <thead>
                   <tr>
-                    <th>Field</th>
-                    <th>Type</th>
-                    <th>Sample</th>
-                    <th>Key</th>
+                    <th>Field</th><th>Type</th><th>Sample</th><th>Key</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -186,83 +215,40 @@ node server.js`}
           </div>
         )}
 
-        {/* Empty collection with no schema */}
+        {/* Empty no-schema */}
         {isEmpty && (!detailSchema?.fields || detailSchema.fields.length === 0) && (
           <div className="glass-static" style={{ padding: '2rem', textAlign: 'center' }}>
             <AlertCircle size={36} style={{ color: 'var(--amber)', marginBottom: '1rem' }} />
             <h3>Empty Collection — Runtime Only</h3>
             <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-              {detailSchema?.description || 'This collection has no predefined schema. It gets populated at runtime when users interact with the app.'}
+              {detailSchema?.description || 'This collection has no predefined schema. It gets populated at runtime.'}
             </p>
           </div>
         )}
 
-        {/* Data Table (if has documents) */}
+        {/* Data Table */}
         {!isEmpty && (
-          <>
-            <div className="search-bar" style={{ marginBottom: '1rem' }}>
-              <Search className="search-icon" size={18} />
-              <input
-                type="text"
-                placeholder={`Search in ${collectionName}...`}
-                value={tableSearch}
-                onChange={(e) => { setTableSearch(e.target.value); setPage(1) }}
-              />
-            </div>
-
-            {detailLoading ? (
-              <div className="loading"><div className="spinner" /> Loading data...</div>
-            ) : (
-              <div className="glass-static" style={{ padding: '1.5rem' }}>
-                <div className="table-container">
-                  <table className="data-table">
-                    <thead>
-                      <tr>
-                        {detailData.docs.length > 0 &&
-                          Object.keys(detailData.docs[0])
-                            .filter(k => k !== '_id')
-                            .map(key => <th key={key}>{key}</th>)
-                        }
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {detailData.docs.map((doc, idx) => (
-                        <tr key={idx}>
-                          {Object.entries(doc)
-                            .filter(([k]) => k !== '_id')
-                            .map(([k, v], ci) => (
-                              <td key={ci} title={typeof v === 'object' ? JSON.stringify(v) : String(v)}>
-                                {renderValue(v)}
-                              </td>
-                            ))
-                          }
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Pagination */}
-                <div className="pagination">
-                  <button disabled={page <= 1} onClick={() => setPage(p => p - 1)}>
-                    <ChevronLeft size={14} /> Prev
-                  </button>
-                  <span className="page-info">
-                    Page {page} of {detailData.totalPages} ({detailData.filteredCount.toLocaleString()} docs)
-                  </span>
-                  <button disabled={page >= detailData.totalPages} onClick={() => setPage(p => p + 1)}>
-                    Next <ChevronRight size={14} />
-                  </button>
-                </div>
-              </div>
-            )}
-          </>
+          <DataTable
+            docs={detailData.docs}
+            loading={detailLoading}
+            page={page}
+            totalPages={detailData.totalPages}
+            filteredCount={detailData.filteredCount}
+            onPageChange={delta => updateParams({ page: page + (delta(page) - page) })}
+            tableSearch={tableSearch}
+            onTableSearchChange={v => updateParams({ q: v, page: 1 })}
+            collectionName={collectionName}
+            filterCol={filterCol}
+            filterVal={filterVal}
+            onFilterColChange={v => updateParams({ col: v, val: '' })}
+            onFilterValChange={v => updateParams({ val: v })}
+          />
         )}
       </div>
     )
   }
 
-  // Main collection list view
+  // ── Main collection list ──
   return (
     <div className="page fade-in">
       <div className="page-header">
@@ -272,7 +258,6 @@ node server.js`}
         </p>
       </div>
 
-      {/* Stats Bar */}
       {stats && (
         <div className="stats-bar">
           <div className="stat-card glass">
@@ -306,18 +291,16 @@ node server.js`}
         </div>
       )}
 
-      {/* Search */}
       <div className="search-bar">
         <Search className="search-icon" size={18} />
         <input
           type="text"
-          placeholder="Search collections..."
+          placeholder="Search collections…"
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={e => setSearchTerm(e.target.value)}
         />
       </div>
 
-      {/* Collections Grid by Category */}
       {Object.entries(grouped).map(([category, cols]) => (
         <div key={category} className="category-section">
           <div className="category-title">
@@ -332,7 +315,7 @@ node server.js`}
               <div
                 key={col.name}
                 className="collection-card glass"
-                onClick={() => { navigate(`/explorer/${col.name}`); setPage(1); setTableSearch('') }}
+                onClick={() => navigate({ pathname: `/explorer/${col.name}`, search: '' })}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                   <div className="collection-name">{col.name}</div>
@@ -353,18 +336,4 @@ node server.js`}
       ))}
     </div>
   )
-}
-
-// Helper: render cell value
-function renderValue(v) {
-  if (v === null || v === undefined) return '—'
-  if (typeof v === 'boolean') return v ? '✅' : '❌'
-  if (Array.isArray(v)) {
-    if (v.length === 0) return '[]'
-    if (v.length <= 3 && v.every(x => typeof x !== 'object')) return v.join(', ')
-    return `Array(${v.length})`
-  }
-  if (typeof v === 'object') return JSON.stringify(v).slice(0, 60) + '...'
-  const s = String(v)
-  return s.length > 80 ? s.slice(0, 77) + '...' : s
 }

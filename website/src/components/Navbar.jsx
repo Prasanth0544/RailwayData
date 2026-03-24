@@ -1,7 +1,10 @@
 import { NavLink } from 'react-router-dom'
-import { FlaskConical, Database, Train } from 'lucide-react'
+import { FlaskConical, Database, Train, Sun, Moon } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext'
 
 export default function Navbar() {
+  const { dark, toggle } = useTheme()
+
   return (
     <nav className="navbar">
       <div className="navbar-inner">
@@ -25,6 +28,16 @@ export default function Navbar() {
             <Database size={16} />
             Data Explorer
           </NavLink>
+
+          {/* Dark / Light Toggle */}
+          <button
+            className="theme-toggle"
+            onClick={toggle}
+            title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label="Toggle theme"
+          >
+            {dark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
         </div>
       </div>
     </nav>
